@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Online Voting System — a simple platform to vote online securely and conveniently." />
+  <title>Online Voting System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header" role="banner">
+    <h1 class="header-title">Online Voting System</h1>
+    <button type="button" class="admin-btn" onclick="window.location.href='admin-login.html'">Admin Login</button>
+  </header>
+
+  <main class="container" role="main">
+    <section class="left-section" aria-labelledby="welcome-title">
+      <h2 id="welcome-title" class="welcome-title">Welcome to Online Voting</h2>
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/1828/1828640.png"
+        alt="Ballot box with checkmark"
+        class="voting-img"
+        width="200"
+        height="200"
+      />
+      <p class="welcome-text">
+        Just like we vote physically, here you can vote virtually. This platform is designed to make the process easy and save time.
+        Everything is handled similarly to the traditional method, but online.
+      </p>
+    </section>
+
+    <aside class="right-section" aria-labelledby="login-title">
+      <div class="login-box" role="form" aria-labelledby="login-title">
+        <h3 id="login-title" class="sr-only">User Login</h3>
+
+        <div class="user-icon" aria-hidden="true">👤</div>
+
+        <!-- Login form (kept as a form for semantics) -->
+        <form id="loginForm" class="login-form" novalidate>
+          <!-- visually hidden labels for accessibility -->
+          <label for="loginMobile" class="sr-only">Mobile number</label>
+          <input
+            type="tel"
+            id="loginMobile"
+            name="mobile"
+            placeholder="Mobile No"
+            class="input-field"
+            inputmode="tel"
+            pattern="[0-9]{10,15}"
+            maxlength="15"
+            required
+            aria-required="true"
+          />
+
+          <label for="loginPassword" class="sr-only">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            placeholder="Password"
+            class="input-field"
+            minlength="6"
+            required
+            aria-required="true"
+            autocomplete="current-password"
+          />
+
+          <div id="loginError" class="error-msg" role="status" aria-live="polite"></div>
+
+          <p class="forgot-container">
+            <a href="forgot-password.html" class="forgot-link">Forgot password? <span>Click here</span></a>
+          </p>
+
+          <!-- Use button type="button" to avoid accidental form submission if script not handling submit.
+               If you prefer to use submit, change to type="submit" and handle the form's submit event in JS. -->
+          <button type="button" id="loginButton" class="btn-primary" onclick="handleUserLogin()">Login</button>
+
+          <p class="register-text">Not registered? <a href="register.html">Register here</a></p>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>&copy; <span id="year"></span> Online Voting System</p>
+  </footer>
+
+  <script>
+    // Small unobtrusive JS to set current year and keep backward compatibility
+    (function () {
+      var y = new Date().getFullYear();
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = y;
+
+      // If handleUserLogin is defined in external script, leave it alone.
+      // Otherwise provide a basic fallback that performs client-side validation.
+      if (typeof handleUserLogin !== 'function') {
+        window.handleUserLogin = function () {
+          var mobile = document.getElementById('loginMobile');
+          var pass = document.getElementById('loginPassword');
+          var err = document.getElementById('loginError');
+
+          if (!mobile.checkValidity()) {
+            err.textContent = 'Please enter a valid mobile number (digits only).';
+            mobile.focus();
+            return;
+          }
+          if (!pass.checkValidity()) {
+            err.textContent = 'Please enter a password (minimum 6 characters).';
+            pass.focus();
+            return;
+          }
+
+          err.textContent = '';
+          // TODO: Replace with real authentication logic (AJAX/fetch to server).
+          // For now redirect to the voting page so the user sees a result.
+          window.location.href = 'vote.html';
+        };
+      }
+    })();
+  </script>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
